@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: factorymind
+      POSTGRES_PASSWORD: "TfJYPLiPPYh8Yn3eYmO9jnMOIaXIvx8S"
+    volumes:
+      - factorymind_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: factorymind_test
+      POSTGRES_PASSWORD: "832h5XUvrjWy9sRwo5nknlZnwsCigoIP"
+    volumes:
+      - factorymind_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  factorymind_data:
+  factorymind_test_data:

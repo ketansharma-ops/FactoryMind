@@ -1,0 +1,35 @@
+# Dart / Flutter / Pub
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# Serverpod
+.serverpod/
+factorymind_server/config/passwords.yaml
+factorymind_server/web/app/
+factorymind_server/.env
+*.local.yaml
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Staging / Temporary
+assets_fonts_staging/
+*.log
+tmp/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
