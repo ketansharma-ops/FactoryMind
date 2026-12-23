@@ -100,6 +100,7 @@ class FactoryController extends StateNotifier<FmAppState> {
   static const _tokenPrefKey = 'factorymind_session_token_v1';
   Timer? _simTimer;
   bool _disposed = false;
+  bool _tickInFlight = false;
 
   FactoryController() : super(const FmAppState()) {
     _bootstrap();
@@ -142,7 +143,7 @@ class FactoryController extends StateNotifier<FmAppState> {
     if (!f.isRunning) return;
     final intervalMs = (5500 / f.speedMultiplier.clamp(0.5, 4.0)).round().clamp(1600, 10000);
     _simTimer = Timer.periodic(Duration(milliseconds: intervalMs), (_) {
-      if (!_disposed && !state.busy && state.currentPage != FmPage.landing) {
+      if (!_disposed && !state.busy && !_tickInFlight && state.currentPage != FmPage.landing) {
         stepSimulation(1, silent: true);
       }
     });
@@ -220,6 +221,8 @@ class FactoryController extends StateNotifier<FmAppState> {
   Future<void> stepSimulation(int ticks, {bool silent = false}) async {
     final token = state.sessionToken;
     if (token == null) return;
+    if (silent && _tickInFlight) return;
+    _tickInFlight = true;
     if (!silent) state = state.copyWith(busy: true, clearError: true);
     try {
       final dash = await client.factory.stepSimulation(token, ticks);
@@ -234,6 +237,8 @@ class FactoryController extends StateNotifier<FmAppState> {
     } catch (e) {
       if (_disposed) return;
       state = state.copyWith(busy: false, error: silent ? null : _cleanErr(e));
+    } finally {
+      _tickInFlight = false;
     }
   }
 

@@ -47,21 +47,28 @@ class OrdersView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 6,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(o.orderCode, style: FmTypography.display(22)),
-                      if (o.isUrgentDemo)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          color: FmColors.accent,
-                          child: Text('URGENT 1,000-UNIT DEMO', style: FmTypography.mono(9.5, weight: FontWeight.w700)),
+                      Expanded(
+                        child: Wrap(
+                          spacing: 10,
+                          runSpacing: 6,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(o.orderCode, style: FmTypography.display(22)),
+                            if (o.isUrgentDemo)
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                color: FmColors.accent,
+                                child: Text('URGENT 1,000-UNIT DEMO', style: FmTypography.mono(9.5, weight: FontWeight.w700)),
+                              ),
+                            FmStatusTag(label: o.status, statusKey: o.status),
+                            Text('${o.quantity} units (${o.completedQty} done)', style: FmTypography.mono(11, weight: FontWeight.w600)),
+                          ],
                         ),
-                      FmStatusTag(label: o.status, statusKey: o.status),
-                      Text('${o.quantity} units (${o.completedQty} done)', style: FmTypography.mono(11, weight: FontWeight.w600)),
-                      const Spacer(),
+                      ),
+                      const SizedBox(width: 12),
                       SizedBox(
                         width: 120,
                         child: DropdownButton<String>(

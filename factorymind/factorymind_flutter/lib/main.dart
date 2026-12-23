@@ -88,18 +88,21 @@ class _AppShell extends ConsumerWidget {
           : Drawer(
               backgroundColor: FmColors.dark,
               width: 248,
-              child: _Sidebar(
-                currentPage: state.currentPage,
-                pendingApprovals: dash?.pendingApprovalCount ?? 0,
-                activeIncidents: dash?.activeIncidentCount ?? 0,
-                onSelect: (p) {
-                  Navigator.pop(context);
-                  ctrl.navigateTo(p);
-                },
-                onHome: () {
-                  Navigator.pop(context);
-                  ctrl.navigateTo(FmPage.landing);
-                },
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+              child: SafeArea(
+                child: _Sidebar(
+                  currentPage: state.currentPage,
+                  pendingApprovals: dash?.pendingApprovalCount ?? 0,
+                  activeIncidents: dash?.activeIncidentCount ?? 0,
+                  onSelect: (p) {
+                    Navigator.pop(context);
+                    ctrl.navigateTo(p);
+                  },
+                  onHome: () {
+                    Navigator.pop(context);
+                    ctrl.navigateTo(FmPage.landing);
+                  },
+                ),
               ),
             ),
       body: Row(
