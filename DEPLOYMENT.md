@@ -41,8 +41,8 @@ shared:
 
 ### Serverpod Cloud
 ```bash
-serverpod cloud secret set GEMINI_API_KEY "YOUR_GEMINI_KEY"
-serverpod cloud secret set FACTORYMIND_LLM_PROVIDER "gemini"
+serverpod cloud variable set --secret --project=factorymind GEMINI_API_KEY "YOUR_GEMINI_KEY"
+serverpod cloud variable set --project=factorymind FACTORYMIND_LLM_PROVIDER "gemini"
 ```
 
 When no LLM key is configured, FactoryMind runs cleanly in **Deterministic Fallback Mode** and displays the active mode explicitly in the UI.
