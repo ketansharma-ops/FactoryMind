@@ -171,7 +171,7 @@ class _RecoveryViewState extends ConsumerState<RecoveryView> {
                         color: !p.isFeasible
                             ? FmColors.border
                             : (p.isRecommended ? FmColors.healthy : FmColors.warning),
-                        badge: p.isRecommended ? 'BEST' : null,
+                        badge: p.isRecommended ? '#1 SCORE' : (!p.isFeasible ? 'INFEASIBLE' : null),
                       ),
                     ),
                   ],

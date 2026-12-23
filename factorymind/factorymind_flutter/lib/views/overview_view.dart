@@ -110,6 +110,14 @@ class OverviewView extends ConsumerWidget {
                 value: '${dash.operationalCount}/8',
                 subtext: 'AI: ${dash.aiStatus.mode == "llm-assisted" ? "LLM" : "Deterministic"}',
               ),
+              FmKpiBlock(
+                label: 'Batches Held',
+                value: '${dash.qualityBatches.where((b) => b.status == "quarantined" || b.status == "inspectionRequired" || b.status == "rework").length}',
+                subtext: '${dash.qualityBatches.length} total QC batches',
+                valueColor: dash.qualityBatches.any((b) => b.status == "quarantined" || b.status == "inspectionRequired")
+                    ? FmColors.warning
+                    : FmColors.healthy,
+              ),
             ];
             return Wrap(
               spacing: gap,

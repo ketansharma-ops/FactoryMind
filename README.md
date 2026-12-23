@@ -125,6 +125,26 @@ flutter test
 
 ---
 
+## Measured Test & Performance Results
+
+Environment: Windows 10 Home (x64, ~8 GB RAM), Flutter `3.50.4` stable, Dart `3.14.4`, Serverpod `4.2.0`, Embedded PostgreSQL.
+
+- **Server unit tests** (`simulation_and_optimizer_test.dart`): **8/8 passed**
+- **Flutter widget test** (`widget_test.dart`): **1/1 passed**
+- **Live E2E API verification** (against running Serverpod + Embedded PostgreSQL): **11/11 passed**
+  - Session bootstrap & full 8-machine seeding (2 isolated sessions): **404 ms**
+  - Consolidated dashboard query (13 parallel DB queries, zero N+1): **116 ms**
+  - `DRL-01` Overheat fault + cascading graph + 5 agents + 6 counterfactual plans + transactional DB persist: **1,353 ms**
+  - `/health` HTTP probe: **HTTP 200 in 84 ms**
+  - 3-strategy seeded benchmark (`DRL-01` overheating, seed `20260401`): **82.4%** projected downtime reduction and **45.7%** recovery cost reduction vs. Reactive Manual baseline, **100%** suspect batch flagging
+- **Flutter Web release bundle (`web/app`)**:
+  - `main.dart.js`: **2,997.7 KB** uncompressed (~2.93 MB; Wasm dry run succeeded)
+  - `flutter_bootstrap.js`: **13.8 KB** | `index.html`: **4.0 KB**
+  - `MaterialIcons-Regular.otf`: **7.8 KB** (99.5% tree-shaken) | `CupertinoIcons.ttf`: **844 B** (99.7% tree-shaken)
+  - Locally bundled fonts (`Barlow Condensed`, `Barlow`, `IBM Plex Mono`): **1.11 MB** total
+
+---
+
 ## Limitations & Transparency
 
 - Synthetic telemetry and heuristic risk scores demonstrate agentic workflows rather than calibrated real-world predictive maintenance models.

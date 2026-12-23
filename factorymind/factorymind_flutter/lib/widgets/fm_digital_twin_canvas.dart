@@ -44,16 +44,22 @@ class FmDigitalTwinCanvas extends StatelessWidget {
         border: Border.all(color: FmColors.border),
         borderRadius: BorderRadius.circular(3),
       ),
-      child: InteractiveViewer(
-        minScale: 0.45,
-        maxScale: 2.0,
-        constrained: false,
-        boundaryMargin: const EdgeInsets.all(60),
-        child: SizedBox(
-          width: canvasW,
-          height: canvasH,
-          child: Stack(
-            children: [
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final autoScale = (constraints.maxWidth / canvasW).clamp(0.55, 1.0);
+          return InteractiveViewer(
+            minScale: 0.45,
+            maxScale: 2.0,
+            constrained: false,
+            boundaryMargin: const EdgeInsets.all(60),
+            child: Transform.scale(
+              alignment: Alignment.topLeft,
+              scale: autoScale,
+              child: SizedBox(
+                width: canvasW,
+                height: canvasH,
+                child: Stack(
+                  children: [
               // Technical schematic grid & directed dependency edges
               Positioned.fill(
                 child: RepaintBoundary(
@@ -96,9 +102,12 @@ class FmDigitalTwinCanvas extends StatelessWidget {
                     onTap: () => onSelectMachine(m.machineCode),
                   ),
                 ),
-            ],
-          ),
-        ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -378,9 +387,11 @@ class _SchematicEdgePainter extends CustomPainter {
       final tangent = isVertical ? const Offset(0, 1) : const Offset(1, 0);
       _drawArrow(canvas, p2, tangent, color, size: isImpactedEdge || isBackupActive ? 9 : 7);
 
-      // Edge label for backup speed or conveyor
+      // Edge label for backup speed or conveyor (offset vertically per destination to prevent overlap)
       if (isBackup || dep.dependencyType == 'conveyor') {
-        final mid = Offset((p1.dx + p2.dx) / 2 - 22, (p1.dy + p2.dy) / 2 - 12);
+        final offsetY = isBackup && dep.toMachineCode == 'WLD-01' ? 18.0 : -14.0;
+        final offsetX = isBackup && dep.toMachineCode == 'WLD-01' ? 28.0 : -22.0;
+        final mid = Offset((p1.dx + p2.dx) / 2 + offsetX, (p1.dy + p2.dy) / 2 + offsetY);
         final lbl = isBackup ? 'BACKUP ${(dep.speedFactor * 100).round()}%' : 'CONVEYOR';
         final tp = TextPainter(
           text: TextSpan(
