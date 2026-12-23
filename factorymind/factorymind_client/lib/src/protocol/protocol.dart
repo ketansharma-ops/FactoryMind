@@ -11,6 +11,11 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:factorymind_client/src/protocol/audit_event.dart' as _i35zouxv;
+import 'package:factorymind_client/src/protocol/recovery_plan.dart'
+    as _izkkup7h;
+import 'package:factorymind_client/src/protocol/telemetry_reading.dart'
+    as _ifpkta6t;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'action_result_dto.dart' as _ib5depbl;
 import 'agent_result.dart' as _i9tastlf;
@@ -149,6 +154,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ir1x6pa8.QualityBatch>>,
           _isc.getType<List<_irb38j2y.AuditEvent>>,
           _isc.getType<List<String>>,
+          _isc.getType<List<_ifpkta6t.TelemetryReading>>,
+          _isc.getType<List<_izkkup7h.RecoveryPlan>>,
+          _isc.getType<List<_i35zouxv.AuditEvent>>,
         ],
         modules: const [],
         classNames: const [
@@ -469,6 +477,24 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_ifpkta6t.TelemetryReading>) {
+      return (data as List)
+              .map((e) => deserialize<_ifpkta6t.TelemetryReading>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_izkkup7h.RecoveryPlan>) {
+      return (data as List)
+              .map((e) => deserialize<_izkkup7h.RecoveryPlan>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i35zouxv.AuditEvent>) {
+      return (data as List)
+              .map((e) => deserialize<_i35zouxv.AuditEvent>(e))
+              .toList()
+          as T;
     }
     return super.deserialize<T>(data, t);
   }

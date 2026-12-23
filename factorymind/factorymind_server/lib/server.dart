@@ -27,6 +27,12 @@ void run(List<String> args) async {
     '/assets/assets/config.json',
   );
 
+  // Lightweight health endpoint for deployment probes.
+  pod.webServer.addRoute(
+    _HealthRoute(),
+    '/health',
+  );
+
   // Checks if the flutter web app has been built and serves it if it has.
   final appDir = Directory(Uri(path: 'web/app').toFilePath());
   if (appDir.existsSync()) {
@@ -79,4 +85,18 @@ void run(List<String> args) async {
 
   // Start the server.
   await pod.start();
+}
+
+class _HealthRoute extends WidgetRoute {
+  @override
+  Future<WebWidget> build(Session session, Request request) async {
+    return JsonWidget(
+      object: {
+        'status': 'ok',
+        'service': 'FactoryMind',
+        'tagline': 'Predict. Simulate. Recover.',
+        'timestamp': DateTime.now().toUtc().toIso8601String(),
+      },
+    );
+  }
 }

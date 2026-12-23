@@ -11,6 +11,11 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:factorymind_server/src/generated/audit_event.dart' as _ik5mtzfq;
+import 'package:factorymind_server/src/generated/recovery_plan.dart'
+    as _irs25ckf;
+import 'package:factorymind_server/src/generated/telemetry_reading.dart'
+    as _ihpdqi96;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'action_result_dto.dart' as _ib5depbl;
@@ -149,6 +154,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ir1x6pa8.QualityBatch>>,
           _is.getType<List<_irb38j2y.AuditEvent>>,
           _is.getType<List<String>>,
+          _is.getType<List<_ihpdqi96.TelemetryReading>>,
+          _is.getType<List<_irs25ckf.RecoveryPlan>>,
+          _is.getType<List<_ik5mtzfq.AuditEvent>>,
         ],
         modules: const [_isp.Protocol.new],
         classNames: const [
@@ -3045,6 +3053,24 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_ihpdqi96.TelemetryReading>) {
+      return (data as List)
+              .map((e) => deserialize<_ihpdqi96.TelemetryReading>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_irs25ckf.RecoveryPlan>) {
+      return (data as List)
+              .map((e) => deserialize<_irs25ckf.RecoveryPlan>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ik5mtzfq.AuditEvent>) {
+      return (data as List)
+              .map((e) => deserialize<_ik5mtzfq.AuditEvent>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,

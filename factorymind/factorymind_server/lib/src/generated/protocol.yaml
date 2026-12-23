@@ -1,2 +1,21 @@
+factory:
+  - bootstrapSession:
+  - getDashboard:
+  - getTelemetry:
+  - stepSimulation:
+  - updateSettings:
+  - resetFactory:
+  - injectFault:
+  - launchScenario:
+  - getImpactGraph:
+  - rerankPlans:
+  - submitApprovalDecision:
+  - createOrder:
+  - updateOrderPriority:
+  - adjustInventoryStock:
+  - updateQualityBatch:
+  - getAuditEvents:
+  - runEvaluationBenchmark:
+  - getHealth:
 greeting:
   - hello:
