@@ -1,0 +1,19 @@
+class: InventoryItem
+table: inventory_item
+fields:
+  factoryId: int
+  sku: String
+  name: String
+  category: String
+  compatibleMachines: String
+  availableQty: int
+  reservedQty: int
+  minThreshold: int
+  unitCost: double
+  leadTimeMinutes: int
+  alternativeSku: String?
+  updatedAt: DateTime
+indexes:
+  inventory_factory_sku_idx:
+    fields: factoryId, sku
+    unique: true

@@ -1,0 +1,17 @@
+class: DemoSession
+table: demo_session
+fields:
+  tokenHash: String
+  displayLabel: String
+  factoryId: int
+  activeRole: String
+  aiMode: String
+  llmProvider: String
+  createdAt: DateTime
+  lastActiveAt: DateTime
+indexes:
+  demo_session_token_hash_idx:
+    fields: tokenHash
+    unique: true
+  demo_session_factory_idx:
+    fields: factoryId

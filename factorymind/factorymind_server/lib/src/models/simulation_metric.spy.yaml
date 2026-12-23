@@ -1,0 +1,13 @@
+class: SimulationMetric
+table: simulation_metric
+fields:
+  factoryId: int
+  runCode: String
+  metricKey: String
+  metricLabel: String
+  value: double
+  unit: String
+  baselineValue: double?
+indexes:
+  sim_metric_factory_run_idx:
+    fields: factoryId, runCode

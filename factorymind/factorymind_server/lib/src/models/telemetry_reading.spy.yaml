@@ -1,0 +1,22 @@
+class: TelemetryReading
+table: telemetry_reading
+fields:
+  factoryId: int
+  machineCode: String
+  simTick: int
+  simMinutes: double
+  temperature: double
+  vibration: double
+  loadPercent: double
+  energyKw: double
+  healthScore: double
+  riskScore: double
+  zScoreTemp: double
+  zScoreVibration: double
+  isAnomaly: bool
+  recordedAt: DateTime
+indexes:
+  telemetry_factory_machine_tick_idx:
+    fields: factoryId, machineCode, simTick
+  telemetry_factory_tick_idx:
+    fields: factoryId, simTick

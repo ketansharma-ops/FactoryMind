@@ -1,0 +1,7 @@
+class: AiStatusDto
+fields:
+  mode: String
+  provider: String
+  model: String
+  isConfigured: bool
+  note: String

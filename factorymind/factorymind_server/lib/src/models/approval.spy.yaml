@@ -1,0 +1,26 @@
+class: Approval
+table: approval
+fields:
+  factoryId: int
+  incidentCode: String
+  planCode: String
+  executionKey: String
+  decision: String
+  actorName: String
+  actorRole: String
+  reason: String
+  stateVersionApproved: int
+  isExecuted: bool
+  verificationPassed: bool?
+  verificationNote: String?
+  decidedAt: DateTime?
+  executedAt: DateTime?
+  createdAt: DateTime
+indexes:
+  approval_execution_key_idx:
+    fields: executionKey
+    unique: true
+  approval_factory_incident_idx:
+    fields: factoryId, incidentCode
+  approval_factory_decision_idx:
+    fields: factoryId, decision

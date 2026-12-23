@@ -1,0 +1,13 @@
+class: ImpactGraphResultDto
+fields:
+  sourceMachineCode: String
+  directlyAffected: List<String>
+  indirectlyAffected: List<String>
+  upstreamBlocked: List<String>
+  blockedJobs: List<String>
+  affectedOrders: List<String>
+  missingParts: List<String>
+  bottlenecks: List<String>
+  alternativeRoutes: List<String>
+  topologicalOrder: List<String>
+  summary: String

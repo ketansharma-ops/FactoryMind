@@ -1,0 +1,23 @@
+class: Factory
+table: factory
+fields:
+  name: String
+  code: String
+  seed: int
+  simTick: int
+  simMinutes: double
+  isRunning: bool
+  speedMultiplier: double
+  stateVersion: int
+  weightDowntime: double
+  weightCost: double
+  weightDelay: double
+  weightThroughput: double
+  weightQuality: double
+  activeScenarioKey: String?
+  llmEnabled: bool
+  updatedAt: DateTime
+indexes:
+  factory_code_idx:
+    fields: code
+    unique: true

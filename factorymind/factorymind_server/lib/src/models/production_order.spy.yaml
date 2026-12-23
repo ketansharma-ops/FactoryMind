@@ -1,0 +1,23 @@
+class: ProductionOrder
+table: production_order
+fields:
+  factoryId: int
+  orderCode: String
+  productType: String
+  quantity: int
+  completedQty: int
+  priority: String
+  deadlineMinutes: double
+  estimatedCompletionMinutes: double
+  currentStage: String
+  status: String
+  progressPercent: double
+  affectedByMachine: String?
+  isUrgentDemo: bool
+  updatedAt: DateTime
+indexes:
+  prod_order_factory_code_idx:
+    fields: factoryId, orderCode
+    unique: true
+  prod_order_factory_status_idx:
+    fields: factoryId, status

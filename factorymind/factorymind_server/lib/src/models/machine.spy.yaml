@@ -1,0 +1,40 @@
+class: Machine
+table: machine
+fields:
+  factoryId: int
+  machineCode: String
+  name: String
+  machineType: String
+  zone: String
+  status: String
+  temperature: double
+  nominalTemp: double
+  maxTemp: double
+  vibration: double
+  nominalVibration: double
+  maxVibration: double
+  loadPercent: double
+  energyKw: double
+  healthScore: double
+  riskScore: double
+  processingCapacity: double
+  currentCapacity: double
+  queueLength: int
+  currentJobId: String?
+  downtimeMinutes: double
+  backupForCode: String?
+  posX: double
+  posY: double
+  activeFaultType: String?
+  anomalyReason: String?
+  ewmaTemp: double
+  ewmaVibration: double
+  wearFactor: double
+  lastMaintenanceAt: DateTime?
+  updatedAt: DateTime
+indexes:
+  machine_factory_code_idx:
+    fields: factoryId, machineCode
+    unique: true
+  machine_factory_status_idx:
+    fields: factoryId, status

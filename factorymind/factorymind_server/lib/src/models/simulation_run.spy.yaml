@@ -1,0 +1,28 @@
+class: SimulationRun
+table: simulation_run
+fields:
+  factoryId: int
+  incidentCode: String?
+  runCode: String
+  strategyLabel: String
+  planCode: String?
+  seed: int
+  isBaseline: bool
+  isCounterfactual: bool
+  snapshotStateVersion: int
+  downtimeMinutes: double
+  recoveryCost: double
+  orderCompletionMinutes: double
+  throughputUnitsPerHr: double
+  lateOrdersCount: int
+  qualityRiskScore: double
+  affectedOrdersCount: int
+  batchesFlaggedPercent: double
+  summary: String
+  createdAt: DateTime
+indexes:
+  sim_run_factory_code_idx:
+    fields: factoryId, runCode
+    unique: true
+  sim_run_factory_incident_idx:
+    fields: factoryId, incidentCode

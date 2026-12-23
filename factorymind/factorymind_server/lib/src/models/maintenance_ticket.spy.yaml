@@ -1,0 +1,22 @@
+class: MaintenanceTicket
+table: maintenance_ticket
+fields:
+  factoryId: int
+  ticketCode: String
+  machineCode: String
+  incidentCode: String?
+  issueSummary: String
+  rootCause: String
+  requiredPartSku: String?
+  requiredPartQty: int
+  estimatedMinutes: double
+  estimatedCost: double
+  status: String
+  createdAt: DateTime
+  completedAt: DateTime?
+indexes:
+  maint_ticket_factory_code_idx:
+    fields: factoryId, ticketCode
+    unique: true
+  maint_ticket_factory_machine_idx:
+    fields: factoryId, machineCode

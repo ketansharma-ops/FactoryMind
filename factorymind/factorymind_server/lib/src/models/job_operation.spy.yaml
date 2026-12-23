@@ -1,0 +1,20 @@
+class: JobOperation
+table: job_operation
+fields:
+  factoryId: int
+  orderCode: String
+  sequenceIndex: int
+  operationName: String
+  requiredType: String
+  assignedMachineCode: String
+  backupMachineCode: String?
+  durationMinutes: double
+  remainingMinutes: double
+  status: String
+  batchCode: String
+indexes:
+  job_op_factory_order_seq_idx:
+    fields: factoryId, orderCode, sequenceIndex
+    unique: true
+  job_op_factory_machine_idx:
+    fields: factoryId, assignedMachineCode, status

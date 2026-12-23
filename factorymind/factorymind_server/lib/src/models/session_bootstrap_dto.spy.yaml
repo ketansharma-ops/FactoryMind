@@ -1,0 +1,8 @@
+class: SessionBootstrapDto
+fields:
+  sessionToken: String
+  factoryId: int
+  factoryCode: String
+  displayLabel: String
+  activeRole: String
+  aiStatus: AiStatusDto

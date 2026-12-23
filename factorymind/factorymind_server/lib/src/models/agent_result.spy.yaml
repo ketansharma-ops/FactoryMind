@@ -1,0 +1,23 @@
+class: AgentResult
+table: agent_result
+fields:
+  factoryId: int
+  incidentCode: String
+  orchestratorRunId: String
+  agentName: String
+  agentIndex: int
+  roleLabel: String
+  status: String
+  taskSummary: String
+  decisionSummary: String
+  evidenceJson: String
+  toolCallsJson: String
+  confidence: double
+  durationMs: int
+  errorMessage: String?
+  createdAt: DateTime
+indexes:
+  agent_result_factory_run_idx:
+    fields: factoryId, orchestratorRunId, agentIndex
+  agent_result_factory_incident_idx:
+    fields: factoryId, incidentCode

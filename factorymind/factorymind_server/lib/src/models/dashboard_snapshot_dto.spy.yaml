@@ -1,0 +1,27 @@
+class: DashboardSnapshotDto
+fields:
+  factoryState: Factory
+  machines: List<Machine>
+  dependencies: List<MachineDependency>
+  orders: List<ProductionOrder>
+  jobOperations: List<JobOperation>
+  inventoryItems: List<InventoryItem>
+  maintenanceTickets: List<MaintenanceTicket>
+  incidents: List<Incident>
+  latestAgentRun: AgentRun?
+  latestAgentResults: List<AgentResult>
+  recoveryPlans: List<RecoveryPlan>
+  simulationRuns: List<SimulationRun>
+  approvals: List<Approval>
+  qualityBatches: List<QualityBatch>
+  recentAuditEvents: List<AuditEvent>
+  aiStatus: AiStatusDto
+  operationalCount: int
+  atRiskCount: int
+  activeIncidentCount: int
+  pendingApprovalCount: int
+  ordersAtRiskCount: int
+  totalDowntimeMin: double
+  factoryHealthAvg: double
+  totalEnergyKw: double
+  throughputUnitsPerHr: double

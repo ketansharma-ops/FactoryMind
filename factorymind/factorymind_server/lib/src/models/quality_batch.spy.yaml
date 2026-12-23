@@ -1,0 +1,21 @@
+class: QualityBatch
+table: quality_batch
+fields:
+  factoryId: int
+  batchCode: String
+  orderCode: String
+  machineCode: String
+  unitCount: int
+  riskScore: double
+  status: String
+  flaggedReason: String?
+  inspectionNote: String?
+  inspectedBy: String?
+  inspectedAt: DateTime?
+  updatedAt: DateTime
+indexes:
+  quality_batch_factory_code_idx:
+    fields: factoryId, batchCode
+    unique: true
+  quality_batch_factory_status_idx:
+    fields: factoryId, status

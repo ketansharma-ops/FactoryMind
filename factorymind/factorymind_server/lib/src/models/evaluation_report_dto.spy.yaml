@@ -1,0 +1,9 @@
+class: EvaluationReportDto
+fields:
+  scenarioKey: String
+  seed: int
+  generatedAt: DateTime
+  runs: List<SimulationRun>
+  csvContent: String
+  jsonContent: String
+  summary: String

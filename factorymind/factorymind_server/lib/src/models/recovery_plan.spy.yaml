@@ -1,0 +1,35 @@
+class: RecoveryPlan
+table: recovery_plan
+fields:
+  factoryId: int
+  incidentCode: String
+  planCode: String
+  strategyType: String
+  title: String
+  description: String
+  targetMachineCode: String
+  backupMachineCode: String?
+  requiredPartSku: String?
+  requiredPartQty: int
+  isFeasible: bool
+  infeasibilityReasonsJson: String
+  hardChecksJson: String
+  estimatedDowntimeMin: double
+  estimatedCost: double
+  estimatedDelayMin: double
+  estimatedThroughputLoss: double
+  estimatedQualityRisk: double
+  normalizedScore: double
+  scoreBreakdownJson: String
+  rankOrder: int
+  isRecommended: bool
+  stateVersionSnapshot: int
+  actionsJson: String
+  rationale: String
+  createdAt: DateTime
+indexes:
+  recovery_plan_factory_code_idx:
+    fields: factoryId, planCode
+    unique: true
+  recovery_plan_factory_incident_idx:
+    fields: factoryId, incidentCode, rankOrder

@@ -1,0 +1,7 @@
+class: ScoreWeightsDto
+fields:
+  downtime: double
+  cost: double
+  delay: double
+  throughput: double
+  quality: double

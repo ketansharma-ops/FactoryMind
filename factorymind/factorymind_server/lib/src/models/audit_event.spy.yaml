@@ -1,0 +1,19 @@
+class: AuditEvent
+table: audit_event
+fields:
+  factoryId: int
+  incidentCode: String?
+  eventType: String
+  actor: String
+  title: String
+  detail: String
+  evidenceJson: String?
+  simMinutes: double
+  createdAt: DateTime
+indexes:
+  audit_event_factory_created_idx:
+    fields: factoryId, createdAt
+  audit_event_factory_incident_idx:
+    fields: factoryId, incidentCode
+  audit_event_factory_type_idx:
+    fields: factoryId, eventType

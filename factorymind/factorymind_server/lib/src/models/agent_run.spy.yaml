@@ -1,0 +1,20 @@
+class: AgentRun
+table: agent_run
+fields:
+  factoryId: int
+  incidentCode: String
+  orchestratorRunId: String
+  aiMode: String
+  llmProvider: String
+  status: String
+  conflictResolution: String
+  summary: String
+  totalDurationMs: int
+  startedAt: DateTime
+  completedAt: DateTime?
+indexes:
+  agent_run_factory_runid_idx:
+    fields: factoryId, orchestratorRunId
+    unique: true
+  agent_run_factory_incident_idx:
+    fields: factoryId, incidentCode

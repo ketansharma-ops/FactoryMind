@@ -1,0 +1,15 @@
+class: MachineDependency
+table: machine_dependency
+fields:
+  factoryId: int
+  fromMachineCode: String
+  toMachineCode: String
+  dependencyType: String
+  speedFactor: double
+  isActive: bool
+indexes:
+  machine_dep_factory_edge_idx:
+    fields: factoryId, fromMachineCode, toMachineCode, dependencyType
+    unique: true
+  machine_dep_factory_idx:
+    fields: factoryId

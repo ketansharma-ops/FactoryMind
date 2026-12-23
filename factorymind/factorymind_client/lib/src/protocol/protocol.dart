@@ -12,8 +12,60 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'action_result_dto.dart' as _ib5depbl;
+import 'agent_result.dart' as _i9tastlf;
+import 'agent_run.dart' as _iqmrjvou;
+import 'ai_status_dto.dart' as _ig94ll83;
+import 'app_user.dart' as _i2j2xfrn;
+import 'approval.dart' as _i7scgk7k;
+import 'audit_event.dart' as _irb38j2y;
+import 'dashboard_snapshot_dto.dart' as _ijzu0a5p;
+import 'demo_session.dart' as _ixph65uk;
+import 'evaluation_report_dto.dart' as _ijpxbars;
+import 'factory.dart' as _iiqzvifg;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'impact_graph_result_dto.dart' as _i1ktu9lm;
+import 'incident.dart' as _iy4wsyyx;
+import 'inventory_item.dart' as _i7jvgrl0;
+import 'job_operation.dart' as _itc7kajm;
+import 'machine.dart' as _i0hti3f2;
+import 'machine_dependency.dart' as _ik58zu3k;
+import 'maintenance_ticket.dart' as _i9wyam9c;
+import 'production_order.dart' as _imzhzx3p;
+import 'quality_batch.dart' as _ir1x6pa8;
+import 'recovery_plan.dart' as _icv5msh4;
+import 'score_weights_dto.dart' as _ie2tzr7d;
+import 'session_bootstrap_dto.dart' as _iswa7476;
+import 'simulation_metric.dart' as _ip4k0elz;
+import 'simulation_run.dart' as _isxawg7j;
+import 'telemetry_reading.dart' as _iottbqbr;
+export 'action_result_dto.dart';
+export 'agent_result.dart';
+export 'agent_run.dart';
+export 'ai_status_dto.dart';
+export 'app_user.dart';
+export 'approval.dart';
+export 'audit_event.dart';
+export 'dashboard_snapshot_dto.dart';
+export 'demo_session.dart';
+export 'evaluation_report_dto.dart';
+export 'factory.dart';
 export 'greetings/greeting.dart';
+export 'impact_graph_result_dto.dart';
+export 'incident.dart';
+export 'inventory_item.dart';
+export 'job_operation.dart';
+export 'machine.dart';
+export 'machine_dependency.dart';
+export 'maintenance_ticket.dart';
+export 'production_order.dart';
+export 'quality_batch.dart';
+export 'recovery_plan.dart';
+export 'score_weights_dto.dart';
+export 'session_bootstrap_dto.dart';
+export 'simulation_metric.dart';
+export 'simulation_run.dart';
+export 'telemetry_reading.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -29,11 +81,105 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_ib5depbl.ActionResultDto>,
+          _isc.getType<_i9tastlf.AgentResult>,
+          _isc.getType<_iqmrjvou.AgentRun>,
+          _isc.getType<_ig94ll83.AiStatusDto>,
+          _isc.getType<_i2j2xfrn.AppUser>,
+          _isc.getType<_i7scgk7k.Approval>,
+          _isc.getType<_irb38j2y.AuditEvent>,
+          _isc.getType<_ijzu0a5p.DashboardSnapshotDto>,
+          _isc.getType<_ixph65uk.DemoSession>,
+          _isc.getType<_ijpxbars.EvaluationReportDto>,
+          _isc.getType<_iiqzvifg.Factory>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_i1ktu9lm.ImpactGraphResultDto>,
+          _isc.getType<_iy4wsyyx.Incident>,
+          _isc.getType<_i7jvgrl0.InventoryItem>,
+          _isc.getType<_itc7kajm.JobOperation>,
+          _isc.getType<_i0hti3f2.Machine>,
+          _isc.getType<_ik58zu3k.MachineDependency>,
+          _isc.getType<_i9wyam9c.MaintenanceTicket>,
+          _isc.getType<_imzhzx3p.ProductionOrder>,
+          _isc.getType<_ir1x6pa8.QualityBatch>,
+          _isc.getType<_icv5msh4.RecoveryPlan>,
+          _isc.getType<_ie2tzr7d.ScoreWeightsDto>,
+          _isc.getType<_iswa7476.SessionBootstrapDto>,
+          _isc.getType<_ip4k0elz.SimulationMetric>,
+          _isc.getType<_isxawg7j.SimulationRun>,
+          _isc.getType<_iottbqbr.TelemetryReading>,
+          _isc.getType<_ib5depbl.ActionResultDto?>,
+          _isc.getType<_i9tastlf.AgentResult?>,
+          _isc.getType<_iqmrjvou.AgentRun?>,
+          _isc.getType<_ig94ll83.AiStatusDto?>,
+          _isc.getType<_i2j2xfrn.AppUser?>,
+          _isc.getType<_i7scgk7k.Approval?>,
+          _isc.getType<_irb38j2y.AuditEvent?>,
+          _isc.getType<_ijzu0a5p.DashboardSnapshotDto?>,
+          _isc.getType<_ixph65uk.DemoSession?>,
+          _isc.getType<_ijpxbars.EvaluationReportDto?>,
+          _isc.getType<_iiqzvifg.Factory?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_i1ktu9lm.ImpactGraphResultDto?>,
+          _isc.getType<_iy4wsyyx.Incident?>,
+          _isc.getType<_i7jvgrl0.InventoryItem?>,
+          _isc.getType<_itc7kajm.JobOperation?>,
+          _isc.getType<_i0hti3f2.Machine?>,
+          _isc.getType<_ik58zu3k.MachineDependency?>,
+          _isc.getType<_i9wyam9c.MaintenanceTicket?>,
+          _isc.getType<_imzhzx3p.ProductionOrder?>,
+          _isc.getType<_ir1x6pa8.QualityBatch?>,
+          _isc.getType<_icv5msh4.RecoveryPlan?>,
+          _isc.getType<_ie2tzr7d.ScoreWeightsDto?>,
+          _isc.getType<_iswa7476.SessionBootstrapDto?>,
+          _isc.getType<_ip4k0elz.SimulationMetric?>,
+          _isc.getType<_isxawg7j.SimulationRun?>,
+          _isc.getType<_iottbqbr.TelemetryReading?>,
+          _isc.getType<List<_i0hti3f2.Machine>>,
+          _isc.getType<List<_ik58zu3k.MachineDependency>>,
+          _isc.getType<List<_imzhzx3p.ProductionOrder>>,
+          _isc.getType<List<_itc7kajm.JobOperation>>,
+          _isc.getType<List<_i7jvgrl0.InventoryItem>>,
+          _isc.getType<List<_i9wyam9c.MaintenanceTicket>>,
+          _isc.getType<List<_iy4wsyyx.Incident>>,
+          _isc.getType<List<_i9tastlf.AgentResult>>,
+          _isc.getType<List<_icv5msh4.RecoveryPlan>>,
+          _isc.getType<List<_isxawg7j.SimulationRun>>,
+          _isc.getType<List<_i7scgk7k.Approval>>,
+          _isc.getType<List<_ir1x6pa8.QualityBatch>>,
+          _isc.getType<List<_irb38j2y.AuditEvent>>,
+          _isc.getType<List<String>>,
         ],
         modules: const [],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'ActionResultDto',
+          'AgentResult',
+          'AgentRun',
+          'AiStatusDto',
+          'AppUser',
+          'Approval',
+          'AuditEvent',
+          'DashboardSnapshotDto',
+          'DemoSession',
+          'EvaluationReportDto',
+          'Factory',
+          'Greeting',
+          'ImpactGraphResultDto',
+          'Incident',
+          'InventoryItem',
+          'JobOperation',
+          'Machine',
+          'MachineDependency',
+          'MaintenanceTicket',
+          'ProductionOrder',
+          'QualityBatch',
+          'RecoveryPlan',
+          'ScoreWeightsDto',
+          'SessionBootstrapDto',
+          'SimulationMetric',
+          'SimulationRun',
+          'TelemetryReading',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -60,18 +206,302 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _ib5depbl.ActionResultDto) {
+      return _ib5depbl.ActionResultDto.fromJson(data) as T;
+    }
+    if (t == _i9tastlf.AgentResult) {
+      return _i9tastlf.AgentResult.fromJson(data) as T;
+    }
+    if (t == _iqmrjvou.AgentRun) {
+      return _iqmrjvou.AgentRun.fromJson(data) as T;
+    }
+    if (t == _ig94ll83.AiStatusDto) {
+      return _ig94ll83.AiStatusDto.fromJson(data) as T;
+    }
+    if (t == _i2j2xfrn.AppUser) {
+      return _i2j2xfrn.AppUser.fromJson(data) as T;
+    }
+    if (t == _i7scgk7k.Approval) {
+      return _i7scgk7k.Approval.fromJson(data) as T;
+    }
+    if (t == _irb38j2y.AuditEvent) {
+      return _irb38j2y.AuditEvent.fromJson(data) as T;
+    }
+    if (t == _ijzu0a5p.DashboardSnapshotDto) {
+      return _ijzu0a5p.DashboardSnapshotDto.fromJson(data) as T;
+    }
+    if (t == _ixph65uk.DemoSession) {
+      return _ixph65uk.DemoSession.fromJson(data) as T;
+    }
+    if (t == _ijpxbars.EvaluationReportDto) {
+      return _ijpxbars.EvaluationReportDto.fromJson(data) as T;
+    }
+    if (t == _iiqzvifg.Factory) {
+      return _iiqzvifg.Factory.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i1ktu9lm.ImpactGraphResultDto) {
+      return _i1ktu9lm.ImpactGraphResultDto.fromJson(data) as T;
+    }
+    if (t == _iy4wsyyx.Incident) {
+      return _iy4wsyyx.Incident.fromJson(data) as T;
+    }
+    if (t == _i7jvgrl0.InventoryItem) {
+      return _i7jvgrl0.InventoryItem.fromJson(data) as T;
+    }
+    if (t == _itc7kajm.JobOperation) {
+      return _itc7kajm.JobOperation.fromJson(data) as T;
+    }
+    if (t == _i0hti3f2.Machine) {
+      return _i0hti3f2.Machine.fromJson(data) as T;
+    }
+    if (t == _ik58zu3k.MachineDependency) {
+      return _ik58zu3k.MachineDependency.fromJson(data) as T;
+    }
+    if (t == _i9wyam9c.MaintenanceTicket) {
+      return _i9wyam9c.MaintenanceTicket.fromJson(data) as T;
+    }
+    if (t == _imzhzx3p.ProductionOrder) {
+      return _imzhzx3p.ProductionOrder.fromJson(data) as T;
+    }
+    if (t == _ir1x6pa8.QualityBatch) {
+      return _ir1x6pa8.QualityBatch.fromJson(data) as T;
+    }
+    if (t == _icv5msh4.RecoveryPlan) {
+      return _icv5msh4.RecoveryPlan.fromJson(data) as T;
+    }
+    if (t == _ie2tzr7d.ScoreWeightsDto) {
+      return _ie2tzr7d.ScoreWeightsDto.fromJson(data) as T;
+    }
+    if (t == _iswa7476.SessionBootstrapDto) {
+      return _iswa7476.SessionBootstrapDto.fromJson(data) as T;
+    }
+    if (t == _ip4k0elz.SimulationMetric) {
+      return _ip4k0elz.SimulationMetric.fromJson(data) as T;
+    }
+    if (t == _isxawg7j.SimulationRun) {
+      return _isxawg7j.SimulationRun.fromJson(data) as T;
+    }
+    if (t == _iottbqbr.TelemetryReading) {
+      return _iottbqbr.TelemetryReading.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_ib5depbl.ActionResultDto?>()) {
+      return (data != null ? _ib5depbl.ActionResultDto.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i9tastlf.AgentResult?>()) {
+      return (data != null ? _i9tastlf.AgentResult.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iqmrjvou.AgentRun?>()) {
+      return (data != null ? _iqmrjvou.AgentRun.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ig94ll83.AiStatusDto?>()) {
+      return (data != null ? _ig94ll83.AiStatusDto.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i2j2xfrn.AppUser?>()) {
+      return (data != null ? _i2j2xfrn.AppUser.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i7scgk7k.Approval?>()) {
+      return (data != null ? _i7scgk7k.Approval.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_irb38j2y.AuditEvent?>()) {
+      return (data != null ? _irb38j2y.AuditEvent.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ijzu0a5p.DashboardSnapshotDto?>()) {
+      return (data != null
+              ? _ijzu0a5p.DashboardSnapshotDto.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ixph65uk.DemoSession?>()) {
+      return (data != null ? _ixph65uk.DemoSession.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ijpxbars.EvaluationReportDto?>()) {
+      return (data != null
+              ? _ijpxbars.EvaluationReportDto.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iiqzvifg.Factory?>()) {
+      return (data != null ? _iiqzvifg.Factory.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i1ktu9lm.ImpactGraphResultDto?>()) {
+      return (data != null
+              ? _i1ktu9lm.ImpactGraphResultDto.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iy4wsyyx.Incident?>()) {
+      return (data != null ? _iy4wsyyx.Incident.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i7jvgrl0.InventoryItem?>()) {
+      return (data != null ? _i7jvgrl0.InventoryItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_itc7kajm.JobOperation?>()) {
+      return (data != null ? _itc7kajm.JobOperation.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i0hti3f2.Machine?>()) {
+      return (data != null ? _i0hti3f2.Machine.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ik58zu3k.MachineDependency?>()) {
+      return (data != null ? _ik58zu3k.MachineDependency.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i9wyam9c.MaintenanceTicket?>()) {
+      return (data != null ? _i9wyam9c.MaintenanceTicket.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_imzhzx3p.ProductionOrder?>()) {
+      return (data != null ? _imzhzx3p.ProductionOrder.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ir1x6pa8.QualityBatch?>()) {
+      return (data != null ? _ir1x6pa8.QualityBatch.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_icv5msh4.RecoveryPlan?>()) {
+      return (data != null ? _icv5msh4.RecoveryPlan.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ie2tzr7d.ScoreWeightsDto?>()) {
+      return (data != null ? _ie2tzr7d.ScoreWeightsDto.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iswa7476.SessionBootstrapDto?>()) {
+      return (data != null
+              ? _iswa7476.SessionBootstrapDto.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ip4k0elz.SimulationMetric?>()) {
+      return (data != null ? _ip4k0elz.SimulationMetric.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_isxawg7j.SimulationRun?>()) {
+      return (data != null ? _isxawg7j.SimulationRun.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iottbqbr.TelemetryReading?>()) {
+      return (data != null ? _iottbqbr.TelemetryReading.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_i0hti3f2.Machine>) {
+      return (data as List)
+              .map((e) => deserialize<_i0hti3f2.Machine>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ik58zu3k.MachineDependency>) {
+      return (data as List)
+              .map((e) => deserialize<_ik58zu3k.MachineDependency>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_imzhzx3p.ProductionOrder>) {
+      return (data as List)
+              .map((e) => deserialize<_imzhzx3p.ProductionOrder>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_itc7kajm.JobOperation>) {
+      return (data as List)
+              .map((e) => deserialize<_itc7kajm.JobOperation>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i7jvgrl0.InventoryItem>) {
+      return (data as List)
+              .map((e) => deserialize<_i7jvgrl0.InventoryItem>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9wyam9c.MaintenanceTicket>) {
+      return (data as List)
+              .map((e) => deserialize<_i9wyam9c.MaintenanceTicket>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iy4wsyyx.Incident>) {
+      return (data as List)
+              .map((e) => deserialize<_iy4wsyyx.Incident>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9tastlf.AgentResult>) {
+      return (data as List)
+              .map((e) => deserialize<_i9tastlf.AgentResult>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_icv5msh4.RecoveryPlan>) {
+      return (data as List)
+              .map((e) => deserialize<_icv5msh4.RecoveryPlan>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_isxawg7j.SimulationRun>) {
+      return (data as List)
+              .map((e) => deserialize<_isxawg7j.SimulationRun>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i7scgk7k.Approval>) {
+      return (data as List)
+              .map((e) => deserialize<_i7scgk7k.Approval>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ir1x6pa8.QualityBatch>) {
+      return (data as List)
+              .map((e) => deserialize<_ir1x6pa8.QualityBatch>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_irb38j2y.AuditEvent>) {
+      return (data as List)
+              .map((e) => deserialize<_irb38j2y.AuditEvent>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     return super.deserialize<T>(data, t);
   }
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ib5depbl.ActionResultDto => 'ActionResultDto',
+      _i9tastlf.AgentResult => 'AgentResult',
+      _iqmrjvou.AgentRun => 'AgentRun',
+      _ig94ll83.AiStatusDto => 'AiStatusDto',
+      _i2j2xfrn.AppUser => 'AppUser',
+      _i7scgk7k.Approval => 'Approval',
+      _irb38j2y.AuditEvent => 'AuditEvent',
+      _ijzu0a5p.DashboardSnapshotDto => 'DashboardSnapshotDto',
+      _ixph65uk.DemoSession => 'DemoSession',
+      _ijpxbars.EvaluationReportDto => 'EvaluationReportDto',
+      _iiqzvifg.Factory => 'Factory',
       _izw8z7ou.Greeting => 'Greeting',
+      _i1ktu9lm.ImpactGraphResultDto => 'ImpactGraphResultDto',
+      _iy4wsyyx.Incident => 'Incident',
+      _i7jvgrl0.InventoryItem => 'InventoryItem',
+      _itc7kajm.JobOperation => 'JobOperation',
+      _i0hti3f2.Machine => 'Machine',
+      _ik58zu3k.MachineDependency => 'MachineDependency',
+      _i9wyam9c.MaintenanceTicket => 'MaintenanceTicket',
+      _imzhzx3p.ProductionOrder => 'ProductionOrder',
+      _ir1x6pa8.QualityBatch => 'QualityBatch',
+      _icv5msh4.RecoveryPlan => 'RecoveryPlan',
+      _ie2tzr7d.ScoreWeightsDto => 'ScoreWeightsDto',
+      _iswa7476.SessionBootstrapDto => 'SessionBootstrapDto',
+      _ip4k0elz.SimulationMetric => 'SimulationMetric',
+      _isxawg7j.SimulationRun => 'SimulationRun',
+      _iottbqbr.TelemetryReading => 'TelemetryReading',
       _ => null,
     };
   }
@@ -86,8 +516,60 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _ib5depbl.ActionResultDto():
+        return 'ActionResultDto';
+      case _i9tastlf.AgentResult():
+        return 'AgentResult';
+      case _iqmrjvou.AgentRun():
+        return 'AgentRun';
+      case _ig94ll83.AiStatusDto():
+        return 'AiStatusDto';
+      case _i2j2xfrn.AppUser():
+        return 'AppUser';
+      case _i7scgk7k.Approval():
+        return 'Approval';
+      case _irb38j2y.AuditEvent():
+        return 'AuditEvent';
+      case _ijzu0a5p.DashboardSnapshotDto():
+        return 'DashboardSnapshotDto';
+      case _ixph65uk.DemoSession():
+        return 'DemoSession';
+      case _ijpxbars.EvaluationReportDto():
+        return 'EvaluationReportDto';
+      case _iiqzvifg.Factory():
+        return 'Factory';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i1ktu9lm.ImpactGraphResultDto():
+        return 'ImpactGraphResultDto';
+      case _iy4wsyyx.Incident():
+        return 'Incident';
+      case _i7jvgrl0.InventoryItem():
+        return 'InventoryItem';
+      case _itc7kajm.JobOperation():
+        return 'JobOperation';
+      case _i0hti3f2.Machine():
+        return 'Machine';
+      case _ik58zu3k.MachineDependency():
+        return 'MachineDependency';
+      case _i9wyam9c.MaintenanceTicket():
+        return 'MaintenanceTicket';
+      case _imzhzx3p.ProductionOrder():
+        return 'ProductionOrder';
+      case _ir1x6pa8.QualityBatch():
+        return 'QualityBatch';
+      case _icv5msh4.RecoveryPlan():
+        return 'RecoveryPlan';
+      case _ie2tzr7d.ScoreWeightsDto():
+        return 'ScoreWeightsDto';
+      case _iswa7476.SessionBootstrapDto():
+        return 'SessionBootstrapDto';
+      case _ip4k0elz.SimulationMetric():
+        return 'SimulationMetric';
+      case _isxawg7j.SimulationRun():
+        return 'SimulationRun';
+      case _iottbqbr.TelemetryReading():
+        return 'TelemetryReading';
     }
     return null;
   }
@@ -98,8 +580,86 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'ActionResultDto') {
+      return deserialize<_ib5depbl.ActionResultDto>(data['data']);
+    }
+    if (dataClassName == 'AgentResult') {
+      return deserialize<_i9tastlf.AgentResult>(data['data']);
+    }
+    if (dataClassName == 'AgentRun') {
+      return deserialize<_iqmrjvou.AgentRun>(data['data']);
+    }
+    if (dataClassName == 'AiStatusDto') {
+      return deserialize<_ig94ll83.AiStatusDto>(data['data']);
+    }
+    if (dataClassName == 'AppUser') {
+      return deserialize<_i2j2xfrn.AppUser>(data['data']);
+    }
+    if (dataClassName == 'Approval') {
+      return deserialize<_i7scgk7k.Approval>(data['data']);
+    }
+    if (dataClassName == 'AuditEvent') {
+      return deserialize<_irb38j2y.AuditEvent>(data['data']);
+    }
+    if (dataClassName == 'DashboardSnapshotDto') {
+      return deserialize<_ijzu0a5p.DashboardSnapshotDto>(data['data']);
+    }
+    if (dataClassName == 'DemoSession') {
+      return deserialize<_ixph65uk.DemoSession>(data['data']);
+    }
+    if (dataClassName == 'EvaluationReportDto') {
+      return deserialize<_ijpxbars.EvaluationReportDto>(data['data']);
+    }
+    if (dataClassName == 'Factory') {
+      return deserialize<_iiqzvifg.Factory>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'ImpactGraphResultDto') {
+      return deserialize<_i1ktu9lm.ImpactGraphResultDto>(data['data']);
+    }
+    if (dataClassName == 'Incident') {
+      return deserialize<_iy4wsyyx.Incident>(data['data']);
+    }
+    if (dataClassName == 'InventoryItem') {
+      return deserialize<_i7jvgrl0.InventoryItem>(data['data']);
+    }
+    if (dataClassName == 'JobOperation') {
+      return deserialize<_itc7kajm.JobOperation>(data['data']);
+    }
+    if (dataClassName == 'Machine') {
+      return deserialize<_i0hti3f2.Machine>(data['data']);
+    }
+    if (dataClassName == 'MachineDependency') {
+      return deserialize<_ik58zu3k.MachineDependency>(data['data']);
+    }
+    if (dataClassName == 'MaintenanceTicket') {
+      return deserialize<_i9wyam9c.MaintenanceTicket>(data['data']);
+    }
+    if (dataClassName == 'ProductionOrder') {
+      return deserialize<_imzhzx3p.ProductionOrder>(data['data']);
+    }
+    if (dataClassName == 'QualityBatch') {
+      return deserialize<_ir1x6pa8.QualityBatch>(data['data']);
+    }
+    if (dataClassName == 'RecoveryPlan') {
+      return deserialize<_icv5msh4.RecoveryPlan>(data['data']);
+    }
+    if (dataClassName == 'ScoreWeightsDto') {
+      return deserialize<_ie2tzr7d.ScoreWeightsDto>(data['data']);
+    }
+    if (dataClassName == 'SessionBootstrapDto') {
+      return deserialize<_iswa7476.SessionBootstrapDto>(data['data']);
+    }
+    if (dataClassName == 'SimulationMetric') {
+      return deserialize<_ip4k0elz.SimulationMetric>(data['data']);
+    }
+    if (dataClassName == 'SimulationRun') {
+      return deserialize<_isxawg7j.SimulationRun>(data['data']);
+    }
+    if (dataClassName == 'TelemetryReading') {
+      return deserialize<_iottbqbr.TelemetryReading>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

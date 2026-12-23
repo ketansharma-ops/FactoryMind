@@ -1,0 +1,8 @@
+class: ActionResultDto
+fields:
+  ok: bool
+  code: String
+  message: String
+  stateVersion: int
+  incidentCode: String?
+  planCode: String?
