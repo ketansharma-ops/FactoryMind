@@ -1,15 +1,24 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_test/flutter_test.dart';
-//
-// import 'package:factorymind/main.dart';
+import 'package:factorymind/widgets/fm_brand_mark.dart';
+import 'package:factorymind/widgets/fm_components.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  // Add your app tests here
+  testWidgets('FactoryMind brand mark and status tag render crisply', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Row(
+            children: [
+              FmBrandMark(size: 40),
+              FmStatusTag(label: 'healthy', statusKey: 'healthy'),
+              SizedBox(width: 180, child: FmKpiBlock(label: 'Health', value: '94%')),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.text('HEALTHY'), findsOneWidget);
+    expect(find.text('94%'), findsOneWidget);
+  });
 }

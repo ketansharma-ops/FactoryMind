@@ -342,6 +342,21 @@ class FactorySimulator {
         anomalous.add(m.machineCode);
       }
 
+      // Flag associated quality batch whenever a machine is critical, failed, or drifting.
+      if (assignedOps.isNotEmpty &&
+          (m.status == 'critical' || m.status == 'failed' || m.activeFaultType == 'quality_failure')) {
+        final activeBatchCodes = assignedOps.map((o) => o.batchCode).toSet();
+        for (final b in qualityBatches) {
+          if (activeBatchCodes.contains(b.batchCode) && b.status == 'passed') {
+            b.riskScore = _round1(math.max(b.riskScore, eval.riskScore * 0.92));
+            b.status = 'inspectionRequired';
+            b.flaggedReason = 'Machine ${m.machineCode} anomaly (${m.activeFaultType ?? m.status}) during processing';
+            b.updatedAt = now;
+            flaggedBatches.add(b.batchCode);
+          }
+        }
+      }
+
       // Advance active job operation on this machine proportionally to currentCapacity.
       if (assignedOps.isNotEmpty && m.currentCapacity > 0 && m.status != 'failed') {
         final op = assignedOps.first;
@@ -354,19 +369,6 @@ class FactorySimulator {
           op.status = 'blocked';
         } else if (op.status != 'rerouted') {
           op.status = 'running';
-        }
-
-        // Flag associated quality batch if machine is abnormal.
-        if (m.status == 'critical' || m.status == 'failed' || m.activeFaultType == 'quality_failure') {
-          for (final b in qualityBatches) {
-            if (b.batchCode == op.batchCode && b.status == 'passed') {
-              b.riskScore = _round1(math.max(b.riskScore, eval.riskScore * 0.92));
-              b.status = 'inspectionRequired';
-              b.flaggedReason = 'Machine ${m.machineCode} anomaly (${m.activeFaultType ?? m.status}) during processing';
-              b.updatedAt = now;
-              flaggedBatches.add(b.batchCode);
-            }
-          }
         }
       }
 
